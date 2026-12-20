@@ -1,0 +1,25 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-badge);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.success {
+  background-color: var(--green-soft);
+  color: var(--green);
+}
+
+.warning {
+  background-color: var(--amber-soft);
+  color: var(--amber-text);
+}
+
+.danger {
+  background-color: var(--red-soft);
+  color: var(--red);
+}

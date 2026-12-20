@@ -1,0 +1,38 @@
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: 10px 12px;
+  border-radius: var(--radius-btn);
+  border: 1px solid transparent;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.text {
+  flex: 1;
+}
+
+.error {
+  background-color: var(--red-soft);
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.warning {
+  background-color: var(--amber-soft);
+  color: var(--amber-text);
+  border-color: var(--amber);
+}
+
+.success {
+  background-color: var(--green-soft);
+  color: var(--green);
+  border-color: var(--green);
+}

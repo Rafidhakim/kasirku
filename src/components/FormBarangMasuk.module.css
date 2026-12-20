@@ -1,0 +1,233 @@
+.root {
+  display: flex;
+  flex-direction: column;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.registerBtn {
+  padding: 5px 10px;
+  font-size: 0.78rem;
+}
+
+.scanQueue {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.scanQueueHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.clearQueueBtn {
+  border: none;
+  background: transparent;
+  color: var(--red);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.clearQueueBtn:hover {
+  background-color: var(--red-soft);
+}
+
+.scanList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.scanItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-btn);
+  background-color: var(--surface-subtle);
+}
+
+.scanItemTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.scanItemName {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.scanItemMeta {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.removeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--red);
+  flex-shrink: 0;
+}
+
+.removeBtn:hover {
+  background-color: var(--red-soft);
+}
+
+.scanItemInputs {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: var(--space-2);
+}
+
+.miniField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.miniInput {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 600;
+  width: 100%;
+}
+
+.successWrap {
+  position: relative;
+}
+
+.closeSuccess {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  color: var(--green);
+}
+
+.closeSuccess:hover {
+  background-color: var(--green-soft);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.counter {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.counterOver {
+  color: var(--red);
+}
+
+.rowTwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.input,
+.select {
+  height: 42px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.liveBox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px var(--space-3);
+  border-radius: var(--radius-btn);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.liveRow {
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.liveHint {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--blue);
+  margin-top: 2px;
+}
+
+.submitBtn {
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+@media (max-width: 460px) {
+  .rowTwo {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,87 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+
+.loadingText {
+  padding: var(--space-6) 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.errorWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.downloadWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.downloadHint {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.previewControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.segment {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg);
+}
+
+.segmentOption {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.segmentOption:hover {
+  color: var(--text);
+}
+
+.segmentActive {
+  background-color: var(--navy);
+  color: #FFFFFF;
+}
+
+.segmentActive:hover {
+  color: #FFFFFF;
+}
+
+.alertSpace {
+  margin-bottom: var(--space-4);
+}
+
+@media (max-width: 640px) {
+  .downloadWrap {
+    align-items: flex-start;
+  }
+}

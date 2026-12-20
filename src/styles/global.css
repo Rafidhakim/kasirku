@@ -1,0 +1,124 @@
+/* Reset dasar dan utilitas global KasirKu */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.5;
+  background-color: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* Utilitas angka uang: rata kanan & sejajar per digit */
+.angka-uang {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Aturan cetak struk: hanya kartu struk yang tampil, latar putih & teks hitam */
+@media print {
+  @page {
+    margin: 6mm;
+  }
+
+  html,
+  body,
+  html[data-theme='dark'],
+  html[data-theme='dark'] body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    min-height: auto !important;
+    height: auto !important;
+  }
+
+  #root,
+  #root > div {
+    min-height: auto !important;
+    display: block !important;
+    background: #FFFFFF !important;
+  }
+
+  /* Sembunyikan sidebar, topbar, dan elemen kontrol yang tidak ikut dicetak */
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #FFFFFF !important;
+  }
+
+  /* Pastikan kartu struk tampil lebar penuh maksimal 80mm tanpa border/bayangan */
+  .struk-cetak {
+    width: 100% !important;
+    max-width: 80mm !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .struk-cetak * {
+    color: #000000 !important;
+    border-color: #000000 !important;
+  }
+}

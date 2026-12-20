@@ -1,0 +1,165 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.itemCount {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.clearBtn {
+  padding: 6px 10px;
+  font-size: 0.78rem;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  color: var(--text-muted);
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-btn);
+}
+
+.emptyText {
+  font-size: 0.88rem;
+  max-width: 240px;
+}
+
+.tableScroll {
+  max-height: 320px;
+  overflow-y: auto;
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-btn);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  min-width: 360px;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: var(--surface-subtle);
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.74rem;
+  text-align: left;
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.table tbody td {
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+  color: var(--text);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.colNo {
+  width: 28px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.colRight {
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+.colCenter {
+  text-align: center !important;
+}
+
+.colAction {
+  width: 38px;
+  text-align: center !important;
+}
+
+.namaCell {
+  font-weight: 600;
+  min-width: 100px;
+}
+
+.qtyControl {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.qtyBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface);
+  color: var(--text);
+  padding: 0;
+  transition: background-color 0.15s ease;
+}
+
+.qtyBtn:hover:not(:disabled) {
+  background-color: var(--surface-subtle);
+}
+
+.qtyBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.qtyInput {
+  width: 38px;
+  height: 24px;
+  text-align: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0 4px;
+}
+
+.deleteBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--red);
+  transition: background-color 0.15s ease;
+}
+
+.deleteBtn:hover {
+  background-color: var(--red-soft);
+}

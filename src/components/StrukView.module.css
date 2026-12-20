@@ -1,0 +1,114 @@
+.paper {
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  padding: var(--space-6);
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-xs);
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.storeInfo {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.storeName {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.storeMeta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.divider {
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: var(--space-4) 0;
+  opacity: 0.65;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.label {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.value {
+  text-align: right;
+  word-break: break-word;
+}
+
+.itemList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.itemRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.itemName {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.itemDetail {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.totalPayRow {
+  margin: 4px 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.footer {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.thanks {
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: var(--text);
+}
+
+.note {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}

@@ -1,0 +1,212 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rowTwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.input {
+  height: 42px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.readonly {
+  background-color: var(--surface-subtle);
+  color: var(--text-muted);
+  border-color: var(--border-subtle);
+  cursor: not-allowed;
+}
+
+.barcodeRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.barcodeInput {
+  flex: 1;
+  min-width: 0;
+}
+
+.scanBtn {
+  height: 42px;
+  padding: 0 12px;
+  flex-shrink: 0;
+}
+
+.scanHint {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.lookupLoading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.spin {
+  animation: spinAnim 0.9s linear infinite;
+}
+
+@keyframes spinAnim {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lookupCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-btn);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--green);
+}
+
+.lookupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lookupSuccess {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.lookupBody {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.lookupThumb {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 10px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.lookupPlaceholder {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  background-color: var(--surface);
+  border: 1px dashed var(--border-subtle);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lookupMeta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lookupTitle {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.lookupLine {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.lookupActions {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.lookupLinkBtn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.lookupLinkBtn:hover {
+  text-decoration: underline;
+}
+
+.lookupMutedBtn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.lookupMutedBtn:hover {
+  color: var(--text);
+}
+
+.actions {
+  margin-top: var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+@media (max-width: 460px) {
+  .rowTwo {
+    grid-template-columns: 1fr;
+  }
+}

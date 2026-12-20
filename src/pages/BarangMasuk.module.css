@@ -1,0 +1,226 @@
+.layout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+.leftColumn {
+  width: 380px;
+  flex-shrink: 0;
+}
+
+.rightColumn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.segment {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg);
+}
+
+.segmentOption {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.segmentOption:hover {
+  color: var(--text);
+}
+
+.segmentActive {
+  background-color: var(--navy);
+  color: #FFFFFF;
+}
+
+.segmentActive:hover {
+  color: #FFFFFF;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 40px;
+  width: 100%;
+  max-width: 280px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  background-color: var(--surface);
+}
+
+.searchBox:focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.searchIcon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: var(--text-muted);
+}
+
+.loadingText {
+  padding: var(--space-6) 0;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.errorWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.tableWrap {
+  max-height: 420px;
+  overflow-y: auto;
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-btn);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  min-width: 640px;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: var(--surface-subtle);
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.76rem;
+  text-align: left;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.table tbody td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+  color: var(--text);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tanggalCell {
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+
+.barangCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.barangNama {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.barangKode {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.colRight {
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+.totalCell {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.catatanCell {
+  color: var(--text-muted);
+  max-width: 180px;
+  word-break: break-word;
+}
+
+.petugasCell {
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+
+.tableFooter {
+  margin-top: var(--space-3);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1099px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .leftColumn,
+  .rightColumn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 780px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .searchBox {
+    max-width: 100%;
+  }
+}

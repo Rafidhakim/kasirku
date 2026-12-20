@@ -1,0 +1,156 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-btn);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.dotReady {
+  background-color: var(--green);
+}
+
+.dotBusy {
+  background-color: var(--amber);
+}
+
+.dotIdle {
+  background-color: var(--text-muted);
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.inputBox {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 42px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  background-color: var(--surface);
+}
+
+.inputBox:focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.inputIcon {
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.submitBtn {
+  height: 42px;
+  padding: 0 14px;
+  flex-shrink: 0;
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.feedback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.feedbackMain {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fbIcon {
+  flex-shrink: 0;
+}
+
+.feedbackAction {
+  flex-shrink: 0;
+}
+
+.fb_sukses {
+  background-color: var(--green-soft);
+  color: var(--green);
+  border-color: var(--green);
+}
+
+.fb_peringatan {
+  background-color: var(--amber-soft);
+  color: var(--amber-text);
+  border-color: var(--amber);
+}
+
+.fb_tidak_ditemukan {
+  background-color: var(--red-soft);
+  color: var(--red);
+  border-color: var(--red);
+}
