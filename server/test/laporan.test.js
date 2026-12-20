@@ -254,6 +254,7 @@ describe('Endpoint Laporan (Mingguan, Bulanan, WIB, dan Ekspor Excel)', () => {
     });
     assert.deepEqual(keluar.json.ringkasan, {
       jumlahTransaksi: 4,
+      jumlahJenisProduk: 3,
       totalUnit: 20,
       penjualanKotor: 512000,
     });
@@ -274,7 +275,9 @@ describe('Endpoint Laporan (Mingguan, Bulanan, WIB, dan Ekspor Excel)', () => {
     });
     assert.equal(masuk.json.rekap[0].rataHargaBeli, 12500);
 
-    // 5. Uji Ekspor Excel (.xlsx) untuk Keuntungan dan Barang Masuk (termasuk keamanan "=")
+    // 5. Uji Ekspor Excel (.xlsx) untuk semua 4 jenis laporan (desain 2-sheet profesional)
+
+    // 5a. Keuntungan
     const resXlsxUntung = await fetch(
       `${ctx.baseUrl}/api/laporan/keuntungan/ekspor?${qs}`,
       { headers: { Cookie: cookieAdmin } }
@@ -294,30 +297,139 @@ describe('Endpoint Laporan (Mingguan, Bulanan, WIB, dan Ekspor Excel)', () => {
     await wbUntung.xlsx.load(await resXlsxUntung.arrayBuffer());
     assert.deepEqual(
       wbUntung.worksheets.map((ws) => ws.name),
-      ['Ringkasan', 'Rekap', 'Detail']
+      ['Ringkasan Keuntungan', 'Detail Keuntungan']
     );
 
-    const sheetRekap = wbUntung.getWorksheet('Rekap');
-    // Baris 2 adalah tanggal pertama (Date cell), baris 9 adalah TOTAL (1 header + 7 hari + 1 total)
-    assert.ok(sheetRekap.getRow(2).getCell(1).value instanceof Date);
-    const totalRowRekap = sheetRekap.getRow(9);
-    assert.equal(totalRowRekap.getCell(1).value, 'TOTAL');
-    assert.equal(totalRowRekap.getCell(3).result, 475480);
-    assert.equal(totalRowRekap.getCell(4).result, 456000);
-    assert.equal(totalRowRekap.getCell(5).result, 19480);
-    assert.equal(totalRowRekap.getCell(6).result, 4.1);
+    const sheetRingUntung = wbUntung.getWorksheet('Ringkasan Keuntungan');
+    assert.equal(sheetRingUntung.getRow(1).getCell(1).value, 'KasirKu');
+    assert.equal(sheetRingUntung.getRow(2).getCell(1).value, 'Laporan Keuntungan');
+    assert.equal(sheetRingUntung.getRow(5).getCell(2).value, 'Admin Toko');
+    // Baris 12 adalah Persentase Keuntungan (Margin) dengan format 0.00%
+    assert.equal(sheetRingUntung.getRow(11).getCell(2).value, 19480);
+    assert.equal(sheetRingUntung.getRow(12).getCell(2).value, 0.041);
+    assert.equal(sheetRingUntung.getRow(12).getCell(2).numFmt, '0.00%');
 
-    // Uji catatan "=SUM(A1:A5)" tersimpan sebagai string biasa (bukan formula)
+    const sheetDetailUntung = wbUntung.getWorksheet('Detail Keuntungan');
+    assert.equal(sheetDetailUntung.views[0].ySplit, 7);
+    assert.ok(sheetDetailUntung.autoFilter);
+    assert.deepEqual(
+      sheetDetailUntung.getRow(7).values.slice(1),
+      [
+        'No',
+        'Tanggal',
+        'No. Transaksi',
+        'Nama Barang',
+        'Qty',
+        'Harga Jual Satuan',
+        'Harga Modal Satuan',
+        'Total Penjualan',
+        'Total Modal',
+        'Keuntungan',
+      ]
+    );
+    // 5 item terjual pada 4 transaksi -> baris data 8..12, baris 8 adalah B001 (snapshot modal 12000)
+    assert.ok(sheetDetailUntung.getRow(8).getCell(2).value instanceof Date);
+    assert.equal(sheetDetailUntung.getRow(8).getCell(7).value, 12000);
+    // Baris 13 = TOTAL (SEBELUM DISKON), 14 = TOTAL DISKON TRANSAKSI, 15 = TOTAL KEUNTUNGAN BERSIH
+    assert.equal(sheetDetailUntung.getRow(13).getCell(1).value, 'TOTAL (SEBELUM DISKON)');
+    assert.equal(sheetDetailUntung.getRow(14).getCell(8).value, -36520);
+    assert.equal(sheetDetailUntung.getRow(15).getCell(1).value, 'TOTAL KEUNTUNGAN BERSIH');
+    assert.equal(sheetDetailUntung.getRow(15).getCell(8).result, 475480);
+    assert.equal(sheetDetailUntung.getRow(15).getCell(9).result, 456000);
+    assert.equal(sheetDetailUntung.getRow(15).getCell(10).result, 19480);
+
+    // 5b. Barang Masuk (termasuk keamanan "=SUM(A1:A5)" tersimpan sebagai string biasa)
     const resXlsxMasuk = await fetch(
       `${ctx.baseUrl}/api/laporan/barang-masuk/ekspor?${qs}`,
       { headers: { Cookie: cookieAdmin } }
     );
     const wbMasuk = new ExcelJS.Workbook();
     await wbMasuk.xlsx.load(await resXlsxMasuk.arrayBuffer());
-    const selCatatan = wbMasuk.getWorksheet('Detail').getRow(2).getCell(7);
+    assert.deepEqual(
+      wbMasuk.worksheets.map((ws) => ws.name),
+      ['Ringkasan Barang Masuk', 'Detail Barang Masuk']
+    );
+    const sheetDetailMasuk = wbMasuk.getWorksheet('Detail Barang Masuk');
+    assert.deepEqual(
+      sheetDetailMasuk.getRow(7).values.slice(1),
+      [
+        'No',
+        'Tanggal',
+        'Nama Barang',
+        'Barcode',
+        'Qty Masuk',
+        'Harga Beli Satuan',
+        'Total Pembelian',
+        'Catatan',
+        'Dicatat Oleh',
+      ]
+    );
+    const selCatatan = sheetDetailMasuk.getRow(8).getCell(8);
     assert.equal(selCatatan.type, ExcelJS.ValueType.String);
     assert.equal(selCatatan.value, '=SUM(A1:A5)');
     assert.equal(selCatatan.formula, undefined);
+    assert.equal(sheetDetailMasuk.getRow(9).getCell(5).result, 20);
+    assert.equal(sheetDetailMasuk.getRow(9).getCell(7).result, 250000);
+
+    // 5c. Barang Keluar
+    const resXlsxKeluar = await fetch(
+      `${ctx.baseUrl}/api/laporan/barang-keluar/ekspor?${qs}`,
+      { headers: { Cookie: cookieAdmin } }
+    );
+    const wbKeluar = new ExcelJS.Workbook();
+    await wbKeluar.xlsx.load(await resXlsxKeluar.arrayBuffer());
+    assert.deepEqual(
+      wbKeluar.worksheets.map((ws) => ws.name),
+      ['Ringkasan Barang Keluar', 'Detail Barang Keluar']
+    );
+    const sheetDetailKeluar = wbKeluar.getWorksheet('Detail Barang Keluar');
+    assert.deepEqual(
+      sheetDetailKeluar.getRow(7).values.slice(1),
+      [
+        'No',
+        'Tanggal',
+        'No. Transaksi',
+        'Nama Barang',
+        'Barcode',
+        'Qty Keluar',
+        'Harga Jual Satuan',
+        'Subtotal',
+        'Kasir',
+      ]
+    );
+    assert.equal(sheetDetailKeluar.getRow(8).getCell(9).value, 'Admin Toko');
+    assert.equal(sheetDetailKeluar.getRow(13).getCell(6).result, 20);
+    assert.equal(sheetDetailKeluar.getRow(13).getCell(8).result, 512000);
+
+    // 5d. Omzet
+    const resXlsxOmset = await fetch(
+      `${ctx.baseUrl}/api/laporan/omset/ekspor?${qs}`,
+      { headers: { Cookie: cookieAdmin } }
+    );
+    const wbOmset = new ExcelJS.Workbook();
+    await wbOmset.xlsx.load(await resXlsxOmset.arrayBuffer());
+    assert.deepEqual(
+      wbOmset.worksheets.map((ws) => ws.name),
+      ['Ringkasan Omzet', 'Detail Omzet']
+    );
+    const sheetDetailOmset = wbOmset.getWorksheet('Detail Omzet');
+    assert.deepEqual(
+      sheetDetailOmset.getRow(7).values.slice(1),
+      [
+        'No',
+        'Tanggal',
+        'No. Transaksi',
+        'Nama Barang',
+        'Qty',
+        'Harga Jual Satuan',
+        'Subtotal',
+        'Kasir',
+      ]
+    );
+    assert.equal(sheetDetailOmset.getRow(13).getCell(7).result, 512000);
+    assert.equal(sheetDetailOmset.getRow(14).getCell(7).value, -36520);
+    assert.equal(sheetDetailOmset.getRow(15).getCell(1).value, 'TOTAL OMZET BERSIH');
+    assert.equal(sheetDetailOmset.getRow(15).getCell(7).result, 475480);
 
     // 6. Periode tanpa data tetap mengembalikan JSON valid & Excel valid
     const kosongJson = await ctx.kirim(
@@ -341,7 +453,7 @@ describe('Endpoint Laporan (Mingguan, Bulanan, WIB, dan Ekspor Excel)', () => {
     const wbKosong = new ExcelJS.Workbook();
     await wbKosong.xlsx.load(await kosongXlsx.arrayBuffer());
     assert.equal(
-      wbKosong.getWorksheet('Detail').getRow(2).getCell(1).value,
+      wbKosong.getWorksheet('Detail Omzet').getRow(8).getCell(1).value,
       'Tidak ada data pada periode ini.'
     );
   });

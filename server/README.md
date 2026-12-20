@@ -58,7 +58,7 @@ node src/scripts/seed.js --fresh
 | `POST` | `/api/barang-masuk` | Admin | Catat barang masuk, tambah stok, & perbarui harga beli |
 | `GET` | `/api/barang-masuk` | Admin | Daftar riwayat barang masuk (query `dari`, `sampai`) |
 | `GET` | `/api/laporan/:jenis` | Admin | Pratinjau laporan JSON (`barang-masuk`, `barang-keluar`, `omset`, `keuntungan`) |
-| `GET` | `/api/laporan/:jenis/ekspor` | Admin | Unduh laporan dalam format Excel (`.xlsx`, 3 lembar: Ringkasan, Rekap, Detail) |
+| `GET` | `/api/laporan/:jenis/ekspor` | Admin | Unduh laporan dalam format Excel (`.xlsx`, 2 lembar profesional: `Ringkasan <Jenis>` & `Detail <Jenis>`) |
 | `GET` | `/api/pengguna` | Admin | Daftar seluruh akun pengguna (mendukung `?q=`) tanpa `password_hash` |
 | `POST` | `/api/pengguna` | Admin | Tambah akun pengguna baru (`admin` / `kasir`) |
 | `PUT` | `/api/pengguna/:id` | Admin | Ubah nama, username, dan role pengguna (melindungi admin terakhir) |

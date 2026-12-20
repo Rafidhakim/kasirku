@@ -84,6 +84,7 @@ export function buatLaporanService({ laporanRepo }) {
         tanggal: row.tanggal,
         kode: row.kode,
         nama: row.nama,
+        barcode: row.barcode || '',
         jumlah: row.jumlah,
         hargaBeli: row.harga_beli,
         totalNilai: nilai,
@@ -151,9 +152,11 @@ export function buatLaporanService({ laporanRepo }) {
         nomor: row.nomor,
         kode: row.kode,
         nama: row.nama,
+        barcode: row.barcode || '',
         jumlah: row.jumlah,
         hargaSatuan: row.harga_satuan,
         subtotal: row.subtotal,
+        kasir: row.kasir,
       };
     });
 
@@ -164,6 +167,7 @@ export function buatLaporanService({ laporanRepo }) {
     return {
       ringkasan: {
         jumlahTransaksi: nomorUnik.size,
+        jumlahJenisProduk: petaBarang.size,
         totalUnit,
         penjualanKotor,
       },
@@ -181,8 +185,8 @@ export function buatLaporanService({ laporanRepo }) {
       dariUtc,
       sampaiEksklusifUtc
     );
+    const itemRows = laporanRepo.ambilBarangKeluar(dariUtc, sampaiEksklusifUtc);
 
-    // Siapkan peta seluruh hari dalam periode agar hari tanpa transaksi tetap bernilai 0
     const semuaTanggal = daftarTanggalDalamRentang(rentang.dari, rentang.sampai);
     const petaHarian = new Map(
       semuaTanggal.map((tgl) => [
@@ -229,6 +233,23 @@ export function buatLaporanService({ laporanRepo }) {
       };
     });
 
+    // Rincian tingkat produk per transaksi untuk lembar Detail Omzet di Excel
+    let totalProdukTerjual = 0;
+    const detailItem = itemRows.map((item) => {
+      totalProdukTerjual += item.jumlah;
+      return {
+        tanggal: isoUtcKeTanggalWib(item.tanggal),
+        jam: isoUtcKeJamWib(item.tanggal),
+        nomor: item.nomor,
+        kode: item.kode,
+        nama: item.nama,
+        jumlah: item.jumlah,
+        hargaSatuan: item.harga_satuan,
+        subtotal: item.subtotal,
+        kasir: item.kasir,
+      };
+    });
+
     const jumlahTransaksi = baris.length;
     const rataRataTransaksi =
       jumlahTransaksi > 0 ? Math.round(omsetBersih / jumlahTransaksi) : 0;
@@ -241,8 +262,10 @@ export function buatLaporanService({ laporanRepo }) {
         omsetBersih,
         rataRataTransaksi,
       },
+      totalProdukTerjual,
       rekap: Array.from(petaHarian.values()),
       baris,
+      detailItem,
     };
   }
 
@@ -255,8 +278,8 @@ export function buatLaporanService({ laporanRepo }) {
       dariUtc,
       sampaiEksklusifUtc
     );
+    const itemRows = laporanRepo.ambilBarangKeluar(dariUtc, sampaiEksklusifUtc);
 
-    // Pengelompokan keuntungan per hari WIB (keuntungan = omsetBersih - HPP)
     const semuaTanggal = daftarTanggalDalamRentang(rentang.dari, rentang.sampai);
     const petaHarian = new Map(
       semuaTanggal.map((tgl) => [
@@ -274,6 +297,7 @@ export function buatLaporanService({ laporanRepo }) {
 
     let totalOmset = 0;
     let totalHpp = 0;
+    let totalDiskon = 0;
 
     const baris = rows.map((row) => {
       const tanggalWib = isoUtcKeTanggalWib(row.tanggal);
@@ -282,6 +306,7 @@ export function buatLaporanService({ laporanRepo }) {
 
       totalOmset += row.omset_bersih;
       totalHpp += row.hpp;
+      totalDiskon += row.nilai_diskon;
 
       const harian = petaHarian.get(tanggalWib);
       if (harian) {
@@ -301,6 +326,25 @@ export function buatLaporanService({ laporanRepo }) {
       };
     });
 
+    // Rincian tingkat produk memakai snapshot harga_beli pada transaksi_item (bukan harga beli terbaru)
+    const detailItem = itemRows.map((item) => {
+      const totalPenjualan = item.subtotal;
+      const totalModal = item.jumlah * item.harga_beli;
+      return {
+        tanggal: isoUtcKeTanggalWib(item.tanggal),
+        jam: isoUtcKeJamWib(item.tanggal),
+        nomor: item.nomor,
+        kode: item.kode,
+        nama: item.nama,
+        jumlah: item.jumlah,
+        hargaSatuan: item.harga_satuan,
+        hargaBeli: item.harga_beli,
+        totalPenjualan,
+        totalModal,
+        keuntungan: totalPenjualan - totalModal,
+      };
+    });
+
     const rekap = Array.from(petaHarian.values()).map((h) => ({
       ...h,
       marginPersen: bulatkanMargin(h.keuntungan, h.omsetBersih),
@@ -316,8 +360,10 @@ export function buatLaporanService({ laporanRepo }) {
         keuntungan: totalKeuntungan,
         marginPersen: bulatkanMargin(totalKeuntungan, totalOmset),
       },
+      totalDiskon,
       rekap,
       baris,
+      detailItem,
     };
   }
 
